@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "creativesquad5",
+  "version": "${version}",
+  "name": "Creative Squad 5",
+  "description": "Menu principal personalizado da Creative Squad 5.",
+  "authors": ["Creative Squad 5"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "mixins": ["creativesquad5.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": ">=26.3 <26.5",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

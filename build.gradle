@@ -1,0 +1,36 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+// Escolha a versao com:  ./gradlew build -Pmc=26.3   (padrao: 26.4)
+def mc = (project.findProperty('mc') ?: '26.4').toString()
+def vprops = new Properties()
+file("versions/${mc}.properties").withInputStream { vprops.load(it) }
+ext.minecraft_version = vprops.getProperty('minecraft_version')
+ext.fabric_api_version = vprops.getProperty('fabric_api_version')
+
+version = "${project.mod_version}+${mc}"
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories { }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": inputs.properties.version }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
