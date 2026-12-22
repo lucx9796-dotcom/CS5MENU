@@ -17,5 +17,5 @@ O GitHub Actions compila as duas versões a cada push e guarda os jars como arte
 Veja `LEIA-ME.md` para a descrição de cada arquivo.
 
 ## Minecraft 26.4
-O 26.4 exige Loom 1.19 e Gradle 9.8.0 (ja configurados: `loom_version=1.19.4` em `gradle.properties` e Gradle 9.8.0 no wrapper).
+O 26.4 exige Loom 1.19 e Gradle 9.8.0 (ja configurados: `loom_version=1.19.7` em `gradle.properties` e Gradle 9.8.0 no wrapper).
 Fabric API 26.4: `versions/26.4.properties`. `./gradlew build` sem `-Pmc` ja compila para 26.4.
