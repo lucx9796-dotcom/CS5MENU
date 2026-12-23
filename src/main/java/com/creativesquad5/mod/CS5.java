@@ -6,7 +6,7 @@ public final class CS5 {
     public static final String MOD_ID = "creativesquad5";
 
     /** IP do servidor Creative Squad 5. */
-    public static final String SERVER_IP = "enx-cirion-89.enx.host:10029";
+    public static final String SERVER_IP = "enx-ext-10.enx.host:10250";
     public static final String SERVER_NAME = "Creative Squad 5";
 
     public static final Identifier LOGO = Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/logo.png");
